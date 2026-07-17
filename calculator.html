@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Cost Calculator</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .calculator{
+        background:#fff;
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 5px 15px rgba(0,0,0,.15);
+        width:350px;
+    }
+
+    h2{
+        text-align:center;
+        color:#0066cc;
+        margin-bottom:20px;
+    }
+
+    label{
+        display:block;
+        margin-top:15px;
+        font-weight:bold;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:6px;
+        font-size:16px;
+        box-sizing:border-box;
+    }
+
+    .result{
+        background:#f8f9fa;
+        margin-top:15px;
+        padding:10px;
+        border-radius:6px;
+        font-size:17px;
+    }
+
+    .total{
+        background:#dff0d8;
+        font-weight:bold;
+        font-size:20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<h2>Travel Price Calculator</h2>
+
+<label>Vendor Cost (INR)</label>
+<input type="number" id="vendor" placeholder="Enter Vendor Cost" oninput="calculate()">
+
+<label>Mark Up (INR)</label>
+<input type="number" id="markup" placeholder="Enter Mark Up" oninput="calculate()">
+
+<div class="result">
+Subtotal :
+<b>₹ <span id="subtotal">0.00</span></b>
+</div>
+
+<div class="result">
+GST (5%) :
+<b>₹ <span id="gst">0.00</span></b>
+</div>
+
+<div class="result total">
+Grand Total :
+<b>₹ <span id="grandtotal">0.00</span></b>
+</div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let vendor = parseFloat(document.getElementById("vendor").value) || 0;
+let markup = parseFloat(document.getElementById("markup").value) || 0;
+
+let subtotal = vendor + markup;
+let gst = subtotal * 0.05;
+let total = subtotal + gst;
+
+document.getElementById("subtotal").innerHTML = subtotal.toLocaleString('en-IN',{minimumFractionDigits:2});
+document.getElementById("gst").innerHTML = gst.toLocaleString('en-IN',{minimumFractionDigits:2});
+document.getElementById("grandtotal").innerHTML = total.toLocaleString('en-IN',{minimumFractionDigits:2});
+
+}
+
+</script>
+
+</body>
+</html>
